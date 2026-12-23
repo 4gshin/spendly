@@ -7,6 +7,9 @@ import {
 
 import AppLayout from './layouts/AppLayout'
 import Dashboard from './pages/Dashboard'
+import Transactions from './pages/Transactions'
+import { useLocalStorage } from './hooks/useLocalStorage'
+import type { Transaction } from './interfaces/Transaction'
 
 function FeaturePage({ title }: { title: string }) {
   return (
@@ -20,15 +23,26 @@ function FeaturePage({ title }: { title: string }) {
 }
 
 function App() {
+  const [transactions, setTransactions] =
+    useLocalStorage<Transaction[]>('spendly-transactions', [])
+
   return (
     <BrowserRouter>
       <Routes>
         <Route element={<AppLayout />}>
-          <Route index element={<Dashboard transactions={[]} />} />
+          <Route
+            index
+            element={<Dashboard transactions={transactions} />}
+          />
 
           <Route
             path="transactions"
-            element={<FeaturePage title="Transactions" />}
+            element={
+              <Transactions
+                transactions={transactions}
+                setTransactions={setTransactions}
+              />
+            }
           />
 
           <Route
