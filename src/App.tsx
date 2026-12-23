@@ -1,18 +1,60 @@
-import { Wallet } from 'lucide-react'
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+} from 'react-router-dom'
+
+import AppLayout from './layouts/AppLayout'
+import Dashboard from './pages/Dashboard'
+
+function FeaturePage({ title }: { title: string }) {
+  return (
+    <section>
+      <h2 className="text-3xl font-bold">{title}</h2>
+      <p className="mt-3 text-slate-400">
+        Coming soon.
+      </p>
+    </section>
+  )
+}
 
 function App() {
   return (
-    <main className="min-h-screen bg-slate-950 text-white flex flex-col items-center justify-center">
-      <Wallet size={48} className="mb-4 text-emerald-400" />
+    <BrowserRouter>
+      <Routes>
+        <Route element={<AppLayout />}>
+          <Route index element={<Dashboard transactions={[]} />} />
 
-      <h1 className="text-5xl font-bold">
-        Spendly<span className="text-emerald-400">.</span>
-      </h1>
+          <Route
+            path="transactions"
+            element={<FeaturePage title="Transactions" />}
+          />
 
-      <p className="mt-3 text-slate-400">
-        Personal Finance & Subscription Manager
-      </p>
-    </main>
+          <Route
+            path="subscriptions"
+            element={<FeaturePage title="Subscriptions" />}
+          />
+
+          <Route
+            path="budgets"
+            element={<FeaturePage title="Budgets" />}
+          />
+
+          <Route
+            path="analytics"
+            element={<FeaturePage title="Analytics" />}
+          />
+
+          <Route
+            path="settings"
+            element={<FeaturePage title="Settings" />}
+          />
+
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   )
 }
 

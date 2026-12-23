@@ -1,0 +1,56 @@
+import {
+  Wallet,
+  LayoutDashboard,
+  ArrowLeftRight,
+  CreditCard,
+  PieChart,
+  ChartColumn,
+  Settings,
+} from 'lucide-react'
+import { NavLink } from 'react-router-dom'
+
+const navigation = [
+  { name: 'Overview', path: '/', icon: LayoutDashboard },
+  { name: 'Transactions', path: '/transactions', icon: ArrowLeftRight },
+  { name: 'Subscriptions', path: '/subscriptions', icon: CreditCard },
+  { name: 'Budgets', path: '/budgets', icon: PieChart },
+  { name: 'Analytics', path: '/analytics', icon: ChartColumn },
+  { name: 'Settings', path: '/settings', icon: Settings },
+]
+
+export default function Sidebar() {
+  return (
+    <aside className="border-b border-white/10 bg-[#10151d] p-5 lg:fixed lg:inset-y-0 lg:w-64 lg:border-b-0 lg:border-r">
+      <div className="mb-10 flex items-center gap-3">
+        <div className="rounded-xl bg-emerald-400 p-2 text-[#0b0f14]">
+          <Wallet size={24} />
+        </div>
+
+        <h1 className="text-2xl font-bold tracking-tight">
+          Spendly<span className="text-emerald-400">.</span>
+        </h1>
+      </div>
+
+      <nav className="flex gap-2 overflow-x-auto lg:flex-col">
+        {navigation.map(({ name, path, icon: Icon }) => (
+          <NavLink
+            key={path}
+            to={path}
+            end={path === '/'}
+            className={({ isActive }) =>
+              `flex shrink-0 items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-colors
+              ${
+                isActive
+                  ? 'bg-emerald-400/10 text-emerald-400'
+                  : 'text-slate-400 hover:bg-white/5 hover:text-white'
+              }`
+            }
+          >
+            <Icon size={19} />
+            {name}
+          </NavLink>
+        ))}
+      </nav>
+    </aside>
+  )
+}
