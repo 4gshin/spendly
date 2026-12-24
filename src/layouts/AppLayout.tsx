@@ -1,4 +1,5 @@
-import { Outlet } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Outlet, useLocation } from 'react-router-dom'
 import { FlaskConical, Moon, Sun } from 'lucide-react'
 import Sidebar from '../components/Sidebar'
 import CurrencySelector from '../components/CurrencySelector'
@@ -24,11 +25,18 @@ export default function AppLayout({
   onStartDemo,
   onExitDemo,
 }: Props) {
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [pathname])
+
   return (
     <div className="min-h-screen bg-app-bg">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-app-panel focus:px-4 focus:py-3 focus:text-app-foreground">Skip to content</a>
       <Sidebar />
 
-      <main className="p-5 md:p-8 lg:ml-64">
+      <main id="main-content" className="min-w-0 p-4 sm:p-5 md:p-8 lg:ml-64">
         <div className="mx-auto max-w-7xl">
           <div className="mb-6 flex flex-wrap items-center justify-end gap-3">
             {!isDemo && (

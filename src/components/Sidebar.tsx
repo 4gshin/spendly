@@ -20,7 +20,7 @@ const navigation = [
 
 export default function Sidebar() {
   return (
-    <aside className="border-b border-app-foreground/10 bg-app-sidebar p-5 lg:fixed lg:inset-y-0 lg:w-64 lg:border-b-0 lg:border-r">
+    <aside className="border-b border-app-foreground/10 bg-app-sidebar p-5 lg:fixed lg:inset-y-0 lg:w-64 lg:overflow-y-auto lg:border-b-0 lg:border-r">
       <div className="mb-5 flex items-center gap-3 lg:mb-10">
         <div className="rounded-xl bg-emerald-400 p-2 text-[#0b0f14]">
           <Wallet size={24} />

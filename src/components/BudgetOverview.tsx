@@ -21,7 +21,7 @@ export default function BudgetOverview({ budgets, transactions, currency }: Prop
   const { spent, limit, overCount } = getBudgetTotals(progress)
 
   return (
-    <section className="rounded-2xl border border-app-foreground/10 bg-app-panel p-6">
+    <section className="rounded-2xl border border-app-foreground/10 bg-app-panel p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="rounded-xl bg-emerald-400/10 p-3 text-app-success"><Target size={20} /></div>
@@ -32,10 +32,10 @@ export default function BudgetOverview({ budgets, transactions, currency }: Prop
         </div>
         <div className="flex items-center gap-3">
           {overCount > 0 && <span className="rounded-full bg-red-400/10 px-3 py-1 text-xs text-app-danger">{overCount} over budget</span>}
-          <Link to="/budgets" className="flex items-center gap-1 text-xs font-medium text-app-success hover:text-app-success">View budgets <ChevronRight size={15} /></Link>
+          <Link to="/budgets" className="flex items-center gap-1 text-xs font-medium text-app-success hover:underline">View budgets <ChevronRight size={15} /></Link>
         </div>
       </div>
-      <div className="mt-6 grid gap-x-8 gap-y-4 md:grid-cols-2 xl:grid-cols-3">
+      <div className="mt-5 grid gap-x-8 gap-y-4 md:grid-cols-2 xl:grid-cols-3">
         {[...progress].sort((a, b) => b.percentage - a.percentage).slice(0, 3).map((item) => (
           <div key={item.id}>
             <div className="mb-2 flex justify-between gap-2 text-sm">
