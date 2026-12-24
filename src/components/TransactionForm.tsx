@@ -1,12 +1,14 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import type { Transaction } from '../interfaces/Transaction'
+import type { Currency } from '../interfaces/Currency'
 import { getToday } from '../utils/formatters'
 
 type TransactionData = Omit<Transaction, 'id'>
 
 interface Props {
   transaction?: Transaction
+  currency: Currency
   onSave: (data: TransactionData) => void
   onCancel: () => void
 }
@@ -37,6 +39,7 @@ const fieldClass =
 
 export default function TransactionForm({
   transaction,
+  currency,
   onSave,
   onCancel,
 }: Props) {
@@ -74,11 +77,14 @@ export default function TransactionForm({
       category,
       date,
       paymentMethod,
+      currency,
       note: note.trim(),
     })
   }
 
   function changeType(value: Transaction['type']) {
+    if (type === value) return
+
     setType(value)
     setCategory(categories[value][0])
   }
@@ -125,7 +131,9 @@ export default function TransactionForm({
         </label>
 
         <label className="space-y-2">
-          <span className="text-sm text-slate-400">Amount (TRY)</span>
+          <span className="text-sm text-slate-400">
+            Amount ({currency})
+          </span>
           <input
             className={fieldClass}
             type="number"
@@ -163,7 +171,9 @@ export default function TransactionForm({
         </label>
 
         <label className="space-y-2">
-          <span className="text-sm text-slate-400">Payment Method</span>
+          <span className="text-sm text-slate-400">
+            Payment Method
+          </span>
           <select
             className={fieldClass}
             value={paymentMethod}
@@ -177,7 +187,9 @@ export default function TransactionForm({
       </div>
 
       <label className="block space-y-2">
-        <span className="text-sm text-slate-400">Note (optional)</span>
+        <span className="text-sm text-slate-400">
+          Note (optional)
+        </span>
         <textarea
           className={fieldClass}
           value={note}

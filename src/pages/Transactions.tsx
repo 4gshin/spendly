@@ -1,18 +1,29 @@
 import { useState } from 'react'
 import type { Dispatch, SetStateAction } from 'react'
-import { Plus, Search, Pencil, Trash2, ArrowUpRight, ArrowDownLeft } from 'lucide-react'
+import {
+  Plus,
+  Search,
+  Pencil,
+  Trash2,
+  ArrowUpRight,
+  ArrowDownLeft,
+} from 'lucide-react'
+
 import type { Transaction } from '../interfaces/Transaction'
+import type { Currency } from '../interfaces/Currency'
 import TransactionForm from '../components/TransactionForm'
 import { formatMoney } from '../utils/formatters'
 
 interface Props {
   transactions: Transaction[]
   setTransactions: Dispatch<SetStateAction<Transaction[]>>
+  currency: Currency
 }
 
 export default function Transactions({
   transactions,
   setTransactions,
+  currency,
 }: Props) {
   const [showForm, setShowForm] = useState(false)
   const [editing, setEditing] = useState<Transaction | undefined>()
@@ -29,7 +40,7 @@ export default function Transactions({
       setTransactions((previous) =>
         previous.map((item) =>
           item.id === editing.id
-            ? { ...data, id: item.id }
+            ? { ...data, id: item.id, currency }
             : item
         )
       )
@@ -37,6 +48,7 @@ export default function Transactions({
       const newTransaction: Transaction = {
         ...data,
         id: crypto.randomUUID(),
+        currency,
       }
 
       setTransactions((previous) => [
@@ -101,6 +113,7 @@ export default function Transactions({
         <TransactionForm
           key={editing?.id ?? 'new'}
           transaction={editing}
+          currency={currency}
           onSave={saveTransaction}
           onCancel={closeForm}
         />
@@ -139,7 +152,7 @@ export default function Transactions({
                 <th className="pb-4">Transaction</th>
                 <th className="pb-4">Category</th>
                 <th className="pb-4">Date</th>
-                <th className="pb-4">Amount</th>
+                <th className="pb-4">Amount ({currency})</th>
                 <th className="pb-4">Actions</th>
               </tr>
             </thead>
@@ -186,7 +199,7 @@ export default function Transactions({
                     }`}
                   >
                     {item.type === 'income' ? '+' : '-'}
-                    {formatMoney(item.amount)}
+                    {formatMoney(item.amount, currency)}
                   </td>
 
                   <td>
@@ -195,7 +208,10 @@ export default function Transactions({
                         onClick={() => {
                           setEditing(item)
                           setShowForm(true)
-                          window.scrollTo({ top: 0, behavior: 'smooth' })
+                          window.scrollTo({
+                            top: 0,
+                            behavior: 'smooth',
+                          })
                         }}
                         aria-label={`Edit ${item.title}`}
                         className="rounded-lg p-2 text-slate-400 hover:bg-white/10 hover:text-white"
@@ -220,7 +236,7 @@ export default function Transactions({
 
         {filteredTransactions.length === 0 && (
           <p className="py-12 text-center text-slate-400">
-            No transactions found.
+            No {currency} transactions found.
           </p>
         )}
       </section>

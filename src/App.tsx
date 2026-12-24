@@ -10,6 +10,7 @@ import Dashboard from './pages/Dashboard'
 import Transactions from './pages/Transactions'
 import { useLocalStorage } from './hooks/useLocalStorage'
 import type { Transaction } from './interfaces/Transaction'
+import type { Currency } from './interfaces/Currency'
 
 function FeaturePage({ title }: { title: string }) {
   return (
@@ -26,21 +27,42 @@ function App() {
   const [transactions, setTransactions] =
     useLocalStorage<Transaction[]>('spendly-transactions', [])
 
+  const [currency, setCurrency] =
+    useLocalStorage<Currency>('spendly-currency', 'TRY')
+
+  const currencyTransactions = transactions.filter(
+    (item) => (item.currency ?? 'TRY') === currency
+  )
+
   return (
     <BrowserRouter>
       <Routes>
-        <Route element={<AppLayout />}>
+        <Route
+          element={
+            <AppLayout
+              currency={currency}
+              setCurrency={setCurrency}
+            />
+          }
+        >
           <Route
             index
-            element={<Dashboard transactions={transactions} />}
+            element={
+              <Dashboard
+                transactions={currencyTransactions}
+                currency={currency}
+              />
+            }
           />
 
           <Route
             path="transactions"
             element={
               <Transactions
-                transactions={transactions}
+                key={currency}
+                transactions={currencyTransactions}
                 setTransactions={setTransactions}
+                currency={currency}
               />
             }
           />

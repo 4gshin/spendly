@@ -1,0 +1,1 @@
+export type Currency = 'TRY' | 'USD' | 'EUR' | 'AZN'

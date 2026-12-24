@@ -1,11 +1,22 @@
-import { Wallet, ArrowDownLeft, ArrowUpRight } from 'lucide-react'
+import {
+  Wallet,
+  ArrowDownLeft,
+  ArrowUpRight,
+} from 'lucide-react'
+
 import type { Transaction } from '../interfaces/Transaction'
+import type { Currency } from '../interfaces/Currency'
+import { formatMoney } from '../utils/formatters'
 
 interface DashboardProps {
   transactions: Transaction[]
+  currency: Currency
 }
 
-export default function Dashboard({ transactions }: DashboardProps) {
+export default function Dashboard({
+  transactions,
+  currency,
+}: DashboardProps) {
   const income = transactions
     .filter((item) => item.type === 'income')
     .reduce((sum, item) => sum + item.amount, 0)
@@ -14,19 +25,14 @@ export default function Dashboard({ transactions }: DashboardProps) {
     .filter((item) => item.type === 'expense')
     .reduce((sum, item) => sum + item.amount, 0)
 
-  const formatMoney = (amount: number) =>
-    new Intl.NumberFormat('en-GB', {
-      style: 'currency',
-      currency: 'TRY',
-      currencyDisplay: 'narrowSymbol',
-    }).format(amount)
+  const balance = income - expenses
 
   const cards = [
     {
       title: 'Total Balance',
-      amount: income - expenses,
+      amount: balance,
       icon: Wallet,
-      color: 'text-white',
+      color: balance < 0 ? 'text-red-400' : 'text-white',
     },
     {
       title: 'Total Income',
@@ -73,7 +79,7 @@ export default function Dashboard({ transactions }: DashboardProps) {
             </div>
 
             <h3 className={`text-3xl font-semibold ${color}`}>
-              {formatMoney(amount)}
+              {formatMoney(amount, currency)}
             </h3>
           </article>
         ))}
@@ -87,7 +93,7 @@ export default function Dashboard({ transactions }: DashboardProps) {
         {transactions.length === 0 ? (
           <div className="py-16 text-center text-slate-400">
             <Wallet size={32} className="mx-auto mb-4" />
-            <p>No transactions yet.</p>
+            <p>No {currency} transactions yet.</p>
           </div>
         ) : (
           <div className="mt-6 divide-y divide-white/10">
@@ -114,7 +120,7 @@ export default function Dashboard({ transactions }: DashboardProps) {
                     }
                   >
                     {transaction.type === 'income' ? '+' : '-'}
-                    {formatMoney(transaction.amount)}
+                    {formatMoney(transaction.amount, currency)}
                   </span>
                 </div>
               ))}

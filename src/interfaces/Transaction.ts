@@ -1,3 +1,5 @@
+import type { Currency } from './Currency'
+
 export interface Transaction {
   id: string
   title: string
@@ -6,5 +8,6 @@ export interface Transaction {
   category: string
   date: string
   paymentMethod: string
+  currency?: Currency
   note?: string
 }

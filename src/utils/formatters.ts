@@ -1,7 +1,12 @@
-export function formatMoney(amount: number) {
+import type { Currency } from '../interfaces/Currency'
+
+export function formatMoney(
+  amount: number,
+  currency: Currency = 'TRY'
+) {
   return new Intl.NumberFormat('en-GB', {
     style: 'currency',
-    currency: 'TRY',
+    currency,
     currencyDisplay: 'narrowSymbol',
   }).format(amount)
 }
