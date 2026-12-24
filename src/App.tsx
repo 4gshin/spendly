@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import {
   BrowserRouter,
   Routes,
@@ -17,6 +18,8 @@ import type { Subscription } from './interfaces/Subscription'
 import type { Budget } from './interfaces/Budget'
 import { getToday } from './utils/formatters'
 import { advanceBillingDate } from './utils/subscriptions'
+
+const Analytics = lazy(() => import('./pages/Analytics'))
 
 function FeaturePage({ title }: { title: string }) {
   return (
@@ -140,7 +143,15 @@ function App() {
 
           <Route
             path="analytics"
-            element={<FeaturePage title="Analytics" />}
+            element={
+              <Suspense fallback={<p role="status" className="py-8 text-slate-400">Loading analytics…</p>}>
+                <Analytics
+                  key={currency}
+                  transactions={currencyTransactions}
+                  currency={currency}
+                />
+              </Suspense>
+            }
           />
 
           <Route
