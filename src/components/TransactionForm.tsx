@@ -38,6 +38,7 @@ export default function TransactionForm({
   const [paymentMethod, setPaymentMethod] = useState(
     transaction?.paymentMethod ?? 'Card'
   )
+  const [error, setError] = useState('')
   const [note, setNote] = useState(transaction?.note ?? '')
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -50,8 +51,12 @@ export default function TransactionForm({
       !Number.isFinite(numericAmount) ||
       numericAmount <= 0 ||
       !date
-    ) return
+    ) {
+      setError('Enter a title, positive amount and valid date.')
+      return
+    }
 
+    setError('')
     onSave({
       title: title.trim(),
       amount: numericAmount,
@@ -74,7 +79,7 @@ export default function TransactionForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-5 rounded-2xl border border-app-foreground/10 bg-app-panel p-6"
+      className="space-y-5 rounded-2xl border border-app-foreground/10 bg-app-panel p-4 sm:p-6"
     >
       <h3 className="text-xl font-semibold">
         {transaction ? 'Edit Transaction' : 'New Transaction'}
@@ -118,6 +123,7 @@ export default function TransactionForm({
           </span>
           <input
             className={fieldClass}
+            inputMode="decimal"
             type="number"
             min="0.01"
             step="0.01"
@@ -181,7 +187,9 @@ export default function TransactionForm({
         />
       </label>
 
-      <div className="flex justify-end gap-3">
+      {error && <p role="alert" className="text-sm text-app-danger">{error}</p>}
+
+      <div className="flex flex-wrap justify-end gap-3">
         <button
           type="button"
           onClick={onCancel}

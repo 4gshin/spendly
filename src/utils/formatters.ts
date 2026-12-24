@@ -20,3 +20,12 @@ export function getToday() {
     String(date.getDate()).padStart(2, '0'),
   ].join('-')
 }
+export function formatDate(value: string) {
+  const date = new Date(value + 'T00:00:00Z')
+  return Number.isNaN(date.getTime()) ? value : new Intl.DateTimeFormat('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(date)
+}

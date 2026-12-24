@@ -85,3 +85,18 @@ button:disabled {
   background: #34d399;
   color: #0b0f14;
 }
+
+/* Keep interactive controls comfortable on touch devices and honor reduced motion. */
+@media (max-width: 640px) {
+  input:not([type='checkbox']):not([type='radio']), select, textarea {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
