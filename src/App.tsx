@@ -13,10 +13,10 @@ import Subscriptions from './pages/Subscriptions'
 import Budgets from './pages/Budgets'
 import Settings from './pages/Settings'
 import { useLocalStorage } from './hooks/useLocalStorage'
+import { useFinanceWorkspace } from './hooks/useFinanceWorkspace'
 import type { Transaction } from './interfaces/Transaction'
 import type { Currency } from './interfaces/Currency'
 import type { Subscription } from './interfaces/Subscription'
-import type { Budget } from './interfaces/Budget'
 import type { Theme } from './interfaces/Theme'
 import { getToday } from './utils/formatters'
 import { advanceBillingDate } from './utils/subscriptions'
@@ -30,17 +30,16 @@ function App() {
     document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark'
   }, [theme])
 
-  const [transactions, setTransactions] =
-    useLocalStorage<Transaction[]>('spendly-transactions', [])
-
   const [currency, setCurrency] =
     useLocalStorage<Currency>('spendly-currency', 'TRY')
 
-  const [subscriptions, setSubscriptions] =
-    useLocalStorage<Subscription[]>('spendly-subscriptions', [])
+  const {
+    transactions, subscriptions, budgets,
+    setTransactions, setSubscriptions, setBudgets,
+    isDemo, startDemo, exitDemo,
+  } = useFinanceWorkspace()
 
-  const [budgets, setBudgets] =
-    useLocalStorage<Budget[]>('spendly-budgets', [])
+  const workspaceKey = currency + (isDemo ? '-demo' : '-personal')
 
   const currencyBudgets = budgets.filter((item) => item.currency === currency)
 
@@ -87,6 +86,9 @@ function App() {
               setCurrency={setCurrency}
               theme={theme}
               setTheme={setTheme}
+              isDemo={isDemo}
+              onStartDemo={startDemo}
+              onExitDemo={exitDemo}
             />
           }
         >
@@ -106,7 +108,7 @@ function App() {
             path="transactions"
             element={
               <Transactions
-                key={currency}
+                key={workspaceKey}
                 transactions={currencyTransactions}
                 setTransactions={setTransactions}
                 currency={currency}
@@ -118,7 +120,7 @@ function App() {
             path="subscriptions"
             element={
               <Subscriptions
-                key={currency}
+                key={workspaceKey}
                 subscriptions={currencySubscriptions}
                 setSubscriptions={setSubscriptions}
                 currency={currency}
@@ -131,7 +133,7 @@ function App() {
             path="budgets"
             element={
               <Budgets
-                key={currency}
+                key={workspaceKey}
                 budgets={currencyBudgets}
                 setBudgets={setBudgets}
                 transactions={currencyTransactions}
@@ -145,7 +147,7 @@ function App() {
             element={
               <Suspense fallback={<p role="status" className="py-8 text-app-muted">Loading analytics…</p>}>
                 <Analytics
-                  key={currency}
+                  key={workspaceKey}
                   transactions={currencyTransactions}
                   currency={currency}
                 />
@@ -155,7 +157,17 @@ function App() {
 
           <Route
             path="settings"
-            element={<Settings theme={theme} setTheme={setTheme} />}
+            element={
+              <Settings
+                theme={theme}
+                setTheme={setTheme}
+                currency={currency}
+                transactions={transactions}
+                isDemo={isDemo}
+                onStartDemo={startDemo}
+                onExitDemo={exitDemo}
+              />
+            }
           />
 
           <Route path="*" element={<Navigate to="/" replace />} />

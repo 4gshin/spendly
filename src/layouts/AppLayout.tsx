@@ -1,5 +1,5 @@
 import { Outlet } from 'react-router-dom'
-import { Moon, Sun } from 'lucide-react'
+import { FlaskConical, Moon, Sun } from 'lucide-react'
 import Sidebar from '../components/Sidebar'
 import CurrencySelector from '../components/CurrencySelector'
 import type { Currency } from '../interfaces/Currency'
@@ -10,6 +10,9 @@ interface Props {
   setCurrency: (currency: Currency) => void
   theme: Theme
   setTheme: (theme: Theme) => void
+  isDemo: boolean
+  onStartDemo: () => void
+  onExitDemo: () => void
 }
 
 export default function AppLayout({
@@ -17,6 +20,9 @@ export default function AppLayout({
   setCurrency,
   theme,
   setTheme,
+  isDemo,
+  onStartDemo,
+  onExitDemo,
 }: Props) {
   return (
     <div className="min-h-screen bg-app-bg">
@@ -25,6 +31,11 @@ export default function AppLayout({
       <main className="p-5 md:p-8 lg:ml-64">
         <div className="mx-auto max-w-7xl">
           <div className="mb-6 flex flex-wrap items-center justify-end gap-3">
+            {!isDemo && (
+              <button onClick={onStartDemo} className="flex items-center gap-2 rounded-xl border border-app-foreground/10 bg-app-panel px-3 py-3 text-sm font-medium text-app-success hover:border-emerald-400">
+                <FlaskConical size={17} /> Try demo
+              </button>
+            )}
             <span className="text-sm text-app-muted">
               Wallet currency
             </span>
@@ -40,6 +51,17 @@ export default function AppLayout({
               {theme === 'dark' ? <Sun size={19} /> : <Moon size={19} />}
             </button>
           </div>
+
+          {isDemo && (
+            <div role="status" className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-400/25 bg-emerald-400/10 px-4 py-3">
+              <div className="flex min-w-0 items-center gap-2 text-sm">
+                <FlaskConical size={19} className="shrink-0 text-app-success" />
+                <span><strong className="text-app-success">Demo workspace</strong> <span className="text-app-muted">· Sample data only</span></span>
+              </div>
+              <button onClick={onExitDemo} title="Discard demo changes and return to your personal workspace"
+                className="rounded-lg bg-app-panel px-3 py-2 text-xs font-semibold text-app-success">Exit demo</button>
+            </div>
+          )}
 
           <Outlet />
         </div>
