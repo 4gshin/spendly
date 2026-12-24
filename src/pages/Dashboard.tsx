@@ -6,15 +6,19 @@ import {
 
 import type { Transaction } from '../interfaces/Transaction'
 import type { Currency } from '../interfaces/Currency'
+import type { Subscription } from '../interfaces/Subscription'
+import SubscriptionOverview from '../components/SubscriptionOverview'
 import { formatMoney } from '../utils/formatters'
 
 interface DashboardProps {
   transactions: Transaction[]
+  subscriptions: Subscription[]
   currency: Currency
 }
 
 export default function Dashboard({
   transactions,
+  subscriptions,
   currency,
 }: DashboardProps) {
   const income = transactions
@@ -84,6 +88,8 @@ export default function Dashboard({
           </article>
         ))}
       </section>
+
+      <SubscriptionOverview subscriptions={subscriptions} currency={currency} />
 
       <section className="rounded-2xl border border-white/10 bg-[#151b24] p-6">
         <h3 className="text-lg font-semibold">

@@ -86,6 +86,7 @@ function App() {
             element={
               <Dashboard
                 transactions={currencyTransactions}
+                subscriptions={currencySubscriptions}
                 currency={currency}
               />
             }
