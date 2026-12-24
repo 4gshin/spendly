@@ -159,6 +159,7 @@ function App() {
             path="settings"
             element={
               <Settings
+                key={workspaceKey}
                 theme={theme}
                 setTheme={setTheme}
                 currency={currency}

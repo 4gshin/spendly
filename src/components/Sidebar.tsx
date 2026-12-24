@@ -21,7 +21,7 @@ const navigation = [
 export default function Sidebar() {
   return (
     <aside className="border-b border-app-foreground/10 bg-app-sidebar p-5 lg:fixed lg:inset-y-0 lg:w-64 lg:border-b-0 lg:border-r">
-      <div className="mb-10 flex items-center gap-3">
+      <div className="mb-5 flex items-center gap-3 lg:mb-10">
         <div className="rounded-xl bg-emerald-400 p-2 text-[#0b0f14]">
           <Wallet size={24} />
         </div>
@@ -31,14 +31,14 @@ export default function Sidebar() {
         </h1>
       </div>
 
-      <nav className="flex gap-2 overflow-x-auto lg:flex-col">
+      <nav aria-label="Main navigation" className="grid grid-cols-3 gap-2 sm:grid-cols-6 lg:flex lg:flex-col">
         {navigation.map(({ name, path, icon: Icon }) => (
           <NavLink
             key={path}
             to={path}
             end={path === '/'}
             className={({ isActive }) =>
-              `flex shrink-0 items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-colors
+              `flex min-w-0 flex-col items-center justify-center gap-1.5 rounded-xl px-1.5 py-2.5 text-xs font-medium transition-colors lg:flex-row lg:justify-start lg:gap-3 lg:px-4 lg:py-3 lg:text-sm
               ${
                 isActive
                   ? 'bg-emerald-400/10 text-app-success'
@@ -47,7 +47,7 @@ export default function Sidebar() {
             }
           >
             <Icon size={19} />
-            {name}
+            <span className="truncate">{name}</span>
           </NavLink>
         ))}
       </nav>

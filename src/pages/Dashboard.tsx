@@ -2,7 +2,9 @@ import {
   Wallet,
   ArrowDownLeft,
   ArrowUpRight,
+  ChevronRight,
 } from 'lucide-react'
+import { Link } from 'react-router-dom'
 
 import type { Transaction } from '../interfaces/Transaction'
 import type { Currency } from '../interfaces/Currency'
@@ -52,10 +54,6 @@ export default function Dashboard({
   return (
     <div className="space-y-8">
       <header>
-        <p className="mb-2 text-sm text-app-muted">
-          Personal Finance
-        </p>
-
         <h2 className="text-3xl font-bold tracking-tight">
           Overview
         </h2>
@@ -90,9 +88,10 @@ export default function Dashboard({
       <BudgetOverview budgets={budgets} transactions={transactions} currency={currency} />
 
       <section className="rounded-2xl border border-app-foreground/10 bg-app-panel p-6">
-        <h3 className="text-lg font-semibold">
-          Recent Transactions
-        </h3>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h3 className="text-lg font-semibold">Recent Transactions</h3>
+          <Link to="/transactions" className="flex items-center gap-1 text-xs font-medium text-app-success hover:underline">View transactions <ChevronRight size={15} /></Link>
+        </div>
 
         {transactions.length === 0 ? (
           <div className="py-16 text-center text-app-muted">

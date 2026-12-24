@@ -36,7 +36,7 @@ export default function AppLayout({
                 <FlaskConical size={17} /> Try demo
               </button>
             )}
-            <span className="text-sm text-app-muted">
+            <span className="hidden text-sm text-app-muted sm:inline">
               Wallet currency
             </span>
 

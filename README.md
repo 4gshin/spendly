@@ -1,75 +1,79 @@
-# React + TypeScript + Vite
+# Spendly.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Personal Finance & Subscription Manager**
 
-Currently, two official plugins are available:
+Spendly is a responsive, local-first personal finance dashboard built with React and TypeScript. It combines transaction management, recurring subscriptions, monthly budgets and financial analytics in one workspace.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Start with **Try demo** to explore sample records immediately, or create your own transactions in the personal workspace.
 
-## React Compiler
+## Screenshots
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+![Spendly dashboard in demo mode](docs/dashboard.png)
 
-## Expanding the ESLint configuration
+![Spendly analytics in light theme](docs/analytics.png)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Features
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **Transactions:** add, list, edit, delete, search and filter income and expenses.
+- **Multi-currency wallets:** separate TRY, USD, EUR and AZN balances; no implicit currency conversion.
+- **Subscriptions:** monthly and yearly plans, renewal dates, pause/resume, cost estimates and payment recording. A recorded payment creates an expense and advances its renewal date; it does not move real money.
+- **Budgets:** category-specific monthly limits, progress bars, spending alerts and separate monthly records.
+- **Analytics:** six-month cash flow trend, monthly totals and spending by category using recorded transactions.
+- **Appearance:** light and dark themes with persisted preferences.
+- **Demo workspace:** fictional sample data for all supported wallets, isolated from personal records. Leaving demo mode discards sample changes.
+- **CSV export:** export the active wallet or all currencies from the current workspace.
+- **Local-first storage:** records and preferences stay in the current browser using LocalStorage.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Technology stack
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- React, TypeScript and Vite
+- Tailwind CSS
+- React Router
+- Lucide React
+- Recharts
+- LocalStorage
 
+## Run locally
+
+Requirements: Node.js 22.12 or newer and npm.
+
+```bash
+git clone https://github.com/4gshin/spendly.git
+cd spendly
+npm ci
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run lint
+npm run build
+npm run preview
 ```
+
+## Project structure
+
+```text
+src/
+  components/    Reusable forms, navigation, selectors and overview panels
+  constants/     Shared categories
+  hooks/         Local persistence and isolated workspaces
+  interfaces/    TypeScript data models
+  layouts/       Responsive application shell
+  pages/         Overview, Transactions, Subscriptions, Budgets, Analytics, Settings
+  utils/         Financial calculations, date handling, demo records and CSV export
+public/
+  _redirects     Single-page application routing on Netlify
+netlify.toml     Build configuration
+```
+
+## Deploy to Netlify
+
+Connect the public GitHub repository to Netlify and select the main branch. The included configuration runs `npm run build` and publishes `dist`. The redirect file supports direct navigation and refreshes on React Router pages.
+
+## Data and privacy
+
+Spendly is a frontend project; it has no account system, cloud synchronization, banking API or automatic financial transactions. Currency wallets are independent. Records are stored per browser and may be lost if browsing data is cleared. CSV exports are generated on-device. Demo screenshots contain fictional records, not personal financial information.
+
+## Project context
+
+Developed as a Software Persona Web Development project, demonstrating frontend CRUD operations, reusable components, TypeScript interfaces, local persistence, responsive design and deployment preparation.
