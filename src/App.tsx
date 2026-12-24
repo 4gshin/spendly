@@ -9,10 +9,12 @@ import AppLayout from './layouts/AppLayout'
 import Dashboard from './pages/Dashboard'
 import Transactions from './pages/Transactions'
 import Subscriptions from './pages/Subscriptions'
+import Budgets from './pages/Budgets'
 import { useLocalStorage } from './hooks/useLocalStorage'
 import type { Transaction } from './interfaces/Transaction'
 import type { Currency } from './interfaces/Currency'
 import type { Subscription } from './interfaces/Subscription'
+import type { Budget } from './interfaces/Budget'
 import { getToday } from './utils/formatters'
 import { advanceBillingDate } from './utils/subscriptions'
 
@@ -36,6 +38,11 @@ function App() {
 
   const [subscriptions, setSubscriptions] =
     useLocalStorage<Subscription[]>('spendly-subscriptions', [])
+
+  const [budgets, setBudgets] =
+    useLocalStorage<Budget[]>('spendly-budgets', [])
+
+  const currencyBudgets = budgets.filter((item) => item.currency === currency)
 
   const currencySubscriptions = subscriptions.filter(
     (item) => item.currency === currency
@@ -87,6 +94,7 @@ function App() {
               <Dashboard
                 transactions={currencyTransactions}
                 subscriptions={currencySubscriptions}
+                budgets={currencyBudgets}
                 currency={currency}
               />
             }
@@ -119,7 +127,15 @@ function App() {
 
           <Route
             path="budgets"
-            element={<FeaturePage title="Budgets" />}
+            element={
+              <Budgets
+                key={currency}
+                budgets={currencyBudgets}
+                setBudgets={setBudgets}
+                transactions={currencyTransactions}
+                currency={currency}
+              />
+            }
           />
 
           <Route

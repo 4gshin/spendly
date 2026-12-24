@@ -3,6 +3,7 @@ import type { FormEvent } from 'react'
 import type { Transaction } from '../interfaces/Transaction'
 import type { Currency } from '../interfaces/Currency'
 import { getToday } from '../utils/formatters'
+import { expenseCategories, incomeCategories } from '../constants/categories'
 
 type TransactionData = Omit<Transaction, 'id'>
 
@@ -13,26 +14,7 @@ interface Props {
   onCancel: () => void
 }
 
-const categories = {
-  expense: [
-    'Food & Drinks',
-    'Transport',
-    'Shopping',
-    'Education',
-    'Entertainment',
-    'Subscriptions',
-    'Bills',
-    'Health',
-    'Other',
-  ],
-  income: [
-    'Salary',
-    'Freelance',
-    'Allowance',
-    'Gift',
-    'Other',
-  ],
-}
+const categories = { expense: expenseCategories, income: incomeCategories }
 
 const fieldClass =
   'w-full rounded-xl border border-white/10 bg-[#0b0f14] px-4 py-3 outline-none focus:border-emerald-400'

@@ -7,29 +7,26 @@ import {
 import type { Transaction } from '../interfaces/Transaction'
 import type { Currency } from '../interfaces/Currency'
 import type { Subscription } from '../interfaces/Subscription'
+import type { Budget } from '../interfaces/Budget'
+import BudgetOverview from '../components/BudgetOverview'
+import { getFinancialTotals } from '../utils/finance'
 import SubscriptionOverview from '../components/SubscriptionOverview'
 import { formatMoney } from '../utils/formatters'
 
 interface DashboardProps {
   transactions: Transaction[]
   subscriptions: Subscription[]
+  budgets: Budget[]
   currency: Currency
 }
 
 export default function Dashboard({
   transactions,
   subscriptions,
+  budgets,
   currency,
 }: DashboardProps) {
-  const income = transactions
-    .filter((item) => item.type === 'income')
-    .reduce((sum, item) => sum + item.amount, 0)
-
-  const expenses = transactions
-    .filter((item) => item.type === 'expense')
-    .reduce((sum, item) => sum + item.amount, 0)
-
-  const balance = income - expenses
+  const { income, expenses, balance } = getFinancialTotals(transactions)
 
   const cards = [
     {
@@ -90,6 +87,7 @@ export default function Dashboard({
       </section>
 
       <SubscriptionOverview subscriptions={subscriptions} currency={currency} />
+      <BudgetOverview budgets={budgets} transactions={transactions} currency={currency} />
 
       <section className="rounded-2xl border border-white/10 bg-[#151b24] p-6">
         <h3 className="text-lg font-semibold">
