@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import {
   BrowserRouter,
   Routes,
@@ -11,28 +11,25 @@ import Dashboard from './pages/Dashboard'
 import Transactions from './pages/Transactions'
 import Subscriptions from './pages/Subscriptions'
 import Budgets from './pages/Budgets'
+import Settings from './pages/Settings'
 import { useLocalStorage } from './hooks/useLocalStorage'
 import type { Transaction } from './interfaces/Transaction'
 import type { Currency } from './interfaces/Currency'
 import type { Subscription } from './interfaces/Subscription'
 import type { Budget } from './interfaces/Budget'
+import type { Theme } from './interfaces/Theme'
 import { getToday } from './utils/formatters'
 import { advanceBillingDate } from './utils/subscriptions'
 
 const Analytics = lazy(() => import('./pages/Analytics'))
 
-function FeaturePage({ title }: { title: string }) {
-  return (
-    <section>
-      <h2 className="text-3xl font-bold">{title}</h2>
-      <p className="mt-3 text-slate-400">
-        Coming soon.
-      </p>
-    </section>
-  )
-}
-
 function App() {
+  const [theme, setTheme] = useLocalStorage<Theme>('spendly-theme', 'dark')
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark'
+  }, [theme])
+
   const [transactions, setTransactions] =
     useLocalStorage<Transaction[]>('spendly-transactions', [])
 
@@ -88,6 +85,8 @@ function App() {
             <AppLayout
               currency={currency}
               setCurrency={setCurrency}
+              theme={theme}
+              setTheme={setTheme}
             />
           }
         >
@@ -144,7 +143,7 @@ function App() {
           <Route
             path="analytics"
             element={
-              <Suspense fallback={<p role="status" className="py-8 text-slate-400">Loading analytics…</p>}>
+              <Suspense fallback={<p role="status" className="py-8 text-app-muted">Loading analytics…</p>}>
                 <Analytics
                   key={currency}
                   transactions={currencyTransactions}
@@ -156,7 +155,7 @@ function App() {
 
           <Route
             path="settings"
-            element={<FeaturePage title="Settings" />}
+            element={<Settings theme={theme} setTheme={setTheme} />}
           />
 
           <Route path="*" element={<Navigate to="/" replace />} />

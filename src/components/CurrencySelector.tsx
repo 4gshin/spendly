@@ -14,7 +14,7 @@ export default function CurrencySelector({
       value={currency}
       onChange={(e) => onChange(e.target.value as Currency)}
       aria-label="Wallet currency"
-      className="rounded-xl border border-white/10 bg-[#151b24] px-4 py-3 text-sm outline-none focus:border-emerald-400"
+      className="rounded-xl border border-app-foreground/10 bg-app-panel px-4 py-3 text-sm outline-none focus:border-emerald-400"
     >
       <option value="TRY">🇹🇷 TRY (₺)</option>
       <option value="USD">🇺🇸 USD ($)</option>

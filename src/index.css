@@ -1,12 +1,65 @@
 @import "tailwindcss";
 
+@theme inline {
+  --color-app-bg: var(--app-bg);
+  --color-app-panel: var(--app-panel);
+  --color-app-sidebar: var(--app-sidebar);
+  --color-app-foreground: var(--app-foreground);
+  --color-app-muted: var(--app-muted);
+  --color-app-soft: var(--app-soft);
+  --color-app-subtle: var(--app-subtle);
+  --color-app-success: var(--app-success);
+  --color-app-danger: var(--app-danger);
+  --color-app-warning: var(--app-warning);
+  --color-app-violet: var(--app-violet);
+  --color-app-blue: var(--app-blue);
+  --color-app-indigo: var(--app-indigo);
+  --color-app-glow: var(--app-glow);
+}
+
 :root {
+  --app-bg: #0b0f14;
+  --app-panel: #151b24;
+  --app-sidebar: #10151d;
+  --app-foreground: #f8fafc;
+  --app-muted: #94a3b8;
+  --app-soft: #cbd5e1;
+  --app-subtle: #79899e;
+  --app-success: #34d399;
+  --app-danger: #f87171;
+  --app-warning: #fcd34d;
+  --app-violet: #c4b5fd;
+  --app-blue: #7dd3fc;
+  --app-indigo: #a5b4fc;
+  --app-glow: #152820;
+  --app-chart-grid: #ffffff10;
+  --app-chart-hover: #ffffff08;
   font-family: Inter, system-ui, sans-serif;
-  color: #f8fafc;
-  background: #0b0f14;
+  color: var(--app-foreground);
+  background: var(--app-bg);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --app-bg: #f4f7f9;
+  --app-panel: #ffffff;
+  --app-sidebar: #ffffff;
+  --app-foreground: #14212e;
+  --app-muted: #526276;
+  --app-soft: #3b4b5e;
+  --app-subtle: #68778a;
+  --app-success: #08764e;
+  --app-danger: #b91c3b;
+  --app-warning: #9a5708;
+  --app-violet: #6d28d9;
+  --app-blue: #0369a1;
+  --app-indigo: #4338ca;
+  --app-glow: #e4f6ed;
+  --app-chart-grid: #e0e6ed;
+  --app-chart-hover: #15253508;
+  color-scheme: light;
 }
 
 body {
@@ -17,6 +70,15 @@ body {
 
 button {
   cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--app-success);
+  outline-offset: 3px;
 }
 
 ::selection {

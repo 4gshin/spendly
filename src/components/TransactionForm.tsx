@@ -17,7 +17,7 @@ interface Props {
 const categories = { expense: expenseCategories, income: incomeCategories }
 
 const fieldClass =
-  'w-full rounded-xl border border-white/10 bg-[#0b0f14] px-4 py-3 outline-none focus:border-emerald-400'
+  'w-full rounded-xl border border-app-foreground/10 bg-app-bg px-4 py-3 outline-none focus:border-emerald-400'
 
 export default function TransactionForm({
   transaction,
@@ -74,7 +74,7 @@ export default function TransactionForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-5 rounded-2xl border border-white/10 bg-[#151b24] p-6"
+      className="space-y-5 rounded-2xl border border-app-foreground/10 bg-app-panel p-6"
     >
       <h3 className="text-xl font-semibold">
         {transaction ? 'Edit Transaction' : 'New Transaction'}
@@ -90,9 +90,9 @@ export default function TransactionForm({
             className={`flex-1 rounded-xl py-3 capitalize ${
               type === item
                 ? item === 'income'
-                  ? 'bg-emerald-400/15 text-emerald-400'
-                  : 'bg-red-400/15 text-red-400'
-                : 'bg-white/5 text-slate-400'
+                  ? 'bg-emerald-400/15 text-app-success'
+                  : 'bg-red-400/15 text-app-danger'
+                : 'bg-app-foreground/5 text-app-muted'
             }`}
           >
             {item}
@@ -102,7 +102,7 @@ export default function TransactionForm({
 
       <div className="grid gap-4 md:grid-cols-2">
         <label className="space-y-2">
-          <span className="text-sm text-slate-400">Title</span>
+          <span className="text-sm text-app-muted">Title</span>
           <input
             className={fieldClass}
             value={title}
@@ -113,7 +113,7 @@ export default function TransactionForm({
         </label>
 
         <label className="space-y-2">
-          <span className="text-sm text-slate-400">
+          <span className="text-sm text-app-muted">
             Amount ({currency})
           </span>
           <input
@@ -129,7 +129,7 @@ export default function TransactionForm({
         </label>
 
         <label className="space-y-2">
-          <span className="text-sm text-slate-400">Category</span>
+          <span className="text-sm text-app-muted">Category</span>
           <select
             className={fieldClass}
             value={category}
@@ -142,7 +142,7 @@ export default function TransactionForm({
         </label>
 
         <label className="space-y-2">
-          <span className="text-sm text-slate-400">Date</span>
+          <span className="text-sm text-app-muted">Date</span>
           <input
             className={fieldClass}
             type="date"
@@ -153,7 +153,7 @@ export default function TransactionForm({
         </label>
 
         <label className="space-y-2">
-          <span className="text-sm text-slate-400">
+          <span className="text-sm text-app-muted">
             Payment Method
           </span>
           <select
@@ -169,7 +169,7 @@ export default function TransactionForm({
       </div>
 
       <label className="block space-y-2">
-        <span className="text-sm text-slate-400">
+        <span className="text-sm text-app-muted">
           Note (optional)
         </span>
         <textarea
@@ -185,7 +185,7 @@ export default function TransactionForm({
         <button
           type="button"
           onClick={onCancel}
-          className="rounded-xl bg-white/5 px-5 py-3"
+          className="rounded-xl bg-app-foreground/5 px-5 py-3"
         >
           Cancel
         </button>

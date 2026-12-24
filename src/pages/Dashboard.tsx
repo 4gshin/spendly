@@ -33,26 +33,26 @@ export default function Dashboard({
       title: 'Total Balance',
       amount: balance,
       icon: Wallet,
-      color: balance < 0 ? 'text-red-400' : 'text-white',
+      color: balance < 0 ? 'text-app-danger' : 'text-app-foreground',
     },
     {
       title: 'Total Income',
       amount: income,
       icon: ArrowDownLeft,
-      color: 'text-emerald-400',
+      color: 'text-app-success',
     },
     {
       title: 'Total Expenses',
       amount: expenses,
       icon: ArrowUpRight,
-      color: 'text-red-400',
+      color: 'text-app-danger',
     },
   ]
 
   return (
     <div className="space-y-8">
       <header>
-        <p className="mb-2 text-sm text-slate-400">
+        <p className="mb-2 text-sm text-app-muted">
           Personal Finance
         </p>
 
@@ -60,7 +60,7 @@ export default function Dashboard({
           Overview
         </h2>
 
-        <p className="mt-2 text-slate-400">
+        <p className="mt-2 text-app-muted">
           Track and manage your financial activity.
         </p>
       </header>
@@ -69,10 +69,10 @@ export default function Dashboard({
         {cards.map(({ title, amount, icon: Icon, color }) => (
           <article
             key={title}
-            className="rounded-2xl border border-white/10 bg-[#151b24] p-6"
+            className="rounded-2xl border border-app-foreground/10 bg-app-panel p-6"
           >
             <div className="mb-6 flex items-center justify-between">
-              <p className="text-sm text-slate-400">
+              <p className="text-sm text-app-muted">
                 {title}
               </p>
 
@@ -89,18 +89,18 @@ export default function Dashboard({
       <SubscriptionOverview subscriptions={subscriptions} currency={currency} />
       <BudgetOverview budgets={budgets} transactions={transactions} currency={currency} />
 
-      <section className="rounded-2xl border border-white/10 bg-[#151b24] p-6">
+      <section className="rounded-2xl border border-app-foreground/10 bg-app-panel p-6">
         <h3 className="text-lg font-semibold">
           Recent Transactions
         </h3>
 
         {transactions.length === 0 ? (
-          <div className="py-16 text-center text-slate-400">
+          <div className="py-16 text-center text-app-muted">
             <Wallet size={32} className="mx-auto mb-4" />
             <p>No {currency} transactions yet.</p>
           </div>
         ) : (
-          <div className="mt-6 divide-y divide-white/10">
+          <div className="mt-6 divide-y divide-app-foreground/10">
             {[...transactions]
               .sort((a, b) => b.date.localeCompare(a.date))
               .slice(0, 5)
@@ -111,7 +111,7 @@ export default function Dashboard({
                 >
                   <div>
                     <p>{transaction.title}</p>
-                    <p className="text-sm text-slate-400">
+                    <p className="text-sm text-app-muted">
                       {transaction.category}
                     </p>
                   </div>
@@ -119,8 +119,8 @@ export default function Dashboard({
                   <span
                     className={
                       transaction.type === 'income'
-                        ? 'text-emerald-400'
-                        : 'text-red-400'
+                        ? 'text-app-success'
+                        : 'text-app-danger'
                     }
                   >
                     {transaction.type === 'income' ? '+' : '-'}
