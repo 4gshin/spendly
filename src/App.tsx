@@ -8,9 +8,13 @@ import {
 import AppLayout from './layouts/AppLayout'
 import Dashboard from './pages/Dashboard'
 import Transactions from './pages/Transactions'
+import Subscriptions from './pages/Subscriptions'
 import { useLocalStorage } from './hooks/useLocalStorage'
 import type { Transaction } from './interfaces/Transaction'
 import type { Currency } from './interfaces/Currency'
+import type { Subscription } from './interfaces/Subscription'
+import { getToday } from './utils/formatters'
+import { advanceBillingDate } from './utils/subscriptions'
 
 function FeaturePage({ title }: { title: string }) {
   return (
@@ -29,6 +33,38 @@ function App() {
 
   const [currency, setCurrency] =
     useLocalStorage<Currency>('spendly-currency', 'TRY')
+
+  const [subscriptions, setSubscriptions] =
+    useLocalStorage<Subscription[]>('spendly-subscriptions', [])
+
+  const currencySubscriptions = subscriptions.filter(
+    (item) => item.currency === currency
+  )
+
+  function recordSubscriptionPayment(subscription: Subscription) {
+    if (subscription.status !== 'active') return
+
+    const payment: Transaction = {
+      id: 'subscription:' + subscription.id + ':' + subscription.nextBillingDate,
+      title: subscription.name,
+      amount: subscription.amount,
+      type: 'expense',
+      category: 'Subscriptions',
+      date: getToday(),
+      paymentMethod: subscription.paymentMethod,
+      currency: subscription.currency,
+      note: 'Subscription renewal for ' + subscription.nextBillingDate,
+    }
+
+    setTransactions((previous) =>
+      previous.some((item) => item.id === payment.id) ? previous : [payment, ...previous]
+    )
+    setSubscriptions((previous) => previous.map((item) =>
+      item.id === subscription.id && item.nextBillingDate === subscription.nextBillingDate
+        ? { ...item, nextBillingDate: advanceBillingDate(item.nextBillingDate, item.billingCycle, item.billingDay) }
+        : item
+    ))
+  }
 
   const currencyTransactions = transactions.filter(
     (item) => (item.currency ?? 'TRY') === currency
@@ -69,7 +105,15 @@ function App() {
 
           <Route
             path="subscriptions"
-            element={<FeaturePage title="Subscriptions" />}
+            element={
+              <Subscriptions
+                key={currency}
+                subscriptions={currencySubscriptions}
+                setSubscriptions={setSubscriptions}
+                currency={currency}
+                onRecordPayment={recordSubscriptionPayment}
+              />
+            }
           />
 
           <Route
