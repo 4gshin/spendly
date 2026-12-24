@@ -10,11 +10,14 @@ Start with **Try demo** to explore sample records immediately, or create your ow
 
 ![Spendly dashboard in demo mode](docs/dashboard.png)
 
+![Spendly filtered transactions](docs/transactions.png)
+
 ![Spendly analytics in light theme](docs/analytics.png)
 
 ## Features
 
-- **Transactions:** add, list, edit, delete, search and filter income and expenses.
+- **Transactions:** add, list, edit, delete, search by title, category, payment method or note, filter by type and month, and read notes on desktop and mobile.
+- **Overview:** all-time totals, current-month cash flow, recent transactions, budget watch and subscription renewals.
 - **Multi-currency wallets:** separate TRY, USD, EUR and AZN balances; no implicit currency conversion.
 - **Subscriptions:** monthly and yearly plans, renewal dates, pause/resume, cost estimates and payment recording. A recorded payment creates an expense and advances its renewal date; it does not move real money.
 - **Budgets:** category-specific monthly limits, progress bars, spending alerts and separate monthly records.
